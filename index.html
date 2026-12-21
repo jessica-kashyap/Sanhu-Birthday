@@ -129,6 +129,20 @@ body {
     font-size:12px;
     cursor:pointer;
 }
+.music-playing {
+    display: inline-block;
+    animation: musicRotate 3s linear infinite;
+    color: #ffafd0;
+}
+
+@keyframes musicRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
 
 /* GLASS CARDS */
 
@@ -2071,12 +2085,12 @@ body {
 <div class="glow one"></div>
 <div class="glow two"></div>
 
-<audio id="birthdayMusic" loop>
-    <source src="birthday-song.mp3" type="audio/mpeg">
+<audio id="birthdayMusic" loop preload="none">
+    <source src="until-i-found-you.mp3" type="audio/mpeg">
 </audio>
 
 <button class="music-control" id="musicButton" onclick="toggleMusic()">
-    ♫ Play Music
+    <span id="musicIcon">♫</span> Play Our Song ❤️
 </button>
 
 <!-- PAGE 1 — WELCOME -->
@@ -2351,6 +2365,7 @@ body {
 
 </section>
 
+
 <!-- PAGE 5 -->
 
 <section class="page" id="page5">
@@ -2368,57 +2383,57 @@ body {
         <div class="gallery-grid">
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym-photos/gym1.jpg')">
-                    <img src="gym-photos/gym1.jpg" alt="Sanhu gym photo 1">
+                <div class="gallery-item" onclick="openPhoto('gym-photos/gym1.jpeg')">
+                    <img src="gym-photos/gym1.jpeg" alt="Sanhu gym photo 1">
                 </div>
                 <p class="gallery-caption">Mirror ka favourite person 😂</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym-photos/gym2.jpg')">
-                    <img src="gym-photos/gym2.jpg" alt="Sanhu gym photo 2">
+                <div class="gallery-item" onclick="openPhoto('gym-photos/gym2.jpeg')">
+                    <img src="gym-photos/gym2.jpeg" alt="Sanhu gym photo 2">
                 </div>
                 <p class="gallery-caption">Looking at himself again? 😭</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym-photos/gym3.jpg')">
-                    <img src="gym-photos/gym3.jpg" alt="Sanhu gym photo 3">
+                <div class="gallery-item" onclick="openPhoto('gym-photos/gym3.jpeg')">
+                    <img src="gym-photos/gym3.jpeg" alt="Sanhu gym photo 3">
                 </div>
                 <p class="gallery-caption">Confidence toh dekho ❤️</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym-photos/gym4.jpg')">
-                    <img src="gym-photos/gym4.jpg" alt="Sanhu gym photo 4">
+                <div class="gallery-item" onclick="openPhoto('gym-photos/gym4.jpeg')">
+                    <img src="gym-photos/gym4.jpeg" alt="Sanhu gym photo 4">
                 </div>
                 <p class="gallery-caption">Pose dena zaroori hai 😌</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym-photos/gym5.jpg')">
-                    <img src="gym-photos/gym5.jpg" alt="Sanhu gym photo 5">
+                <div class="gallery-item" onclick="openPhoto('gym-photos/gym5.jpeg')">
+                    <img src="gym-photos/gym5.jpeg" alt="Sanhu gym photo 5">
                 </div>
                 <p class="gallery-caption">Gym bhi, photoshoot bhi 😂</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym-photos/gym6.jpg')">
-                    <img src="gym-photos/gym6.jpg" alt="Sanhu gym photo 6">
+                <div class="gallery-item" onclick="openPhoto('gym-photos/gym6.jpeg')">
+                    <img src="gym-photos/gym6.jpeg" alt="Sanhu gym photo 6">
                 </div>
                 <p class="gallery-caption">Another day, another pose ✨</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym-photos/gym7.jpg')">
-                    <img src="gym-photos/gym7.jpg" alt="Sanhu gym photo 7">
+                <div class="gallery-item" onclick="openPhoto('gym-photos/gym7.jpeg')">
+                    <img src="gym-photos/gym7.jpeg" alt="Sanhu gym photo 7">
                 </div>
                 <p class="gallery-caption">Khud ke fan no. 1 😭</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym-photos/gym8.jpg')">
-                    <img src="gym-photos/gym8.jpg" alt="Sanhu gym photo 8">
+                <div class="gallery-item" onclick="openPhoto('gym-photos/gym8.jpeg')">
+                    <img src="gym-photos/gym8.jpeg" alt="Sanhu gym photo 8">
                 </div>
                 <p class="gallery-caption">Okay Sir Ji, we get it 😂❤️</p>
             </div>
@@ -2749,33 +2764,37 @@ function openEnvelope() {
 
 // MUSIC
 
-let musicPlaying = false;
+// MUSIC
+
+const music = document.getElementById('birthdayMusic');
+const musicButton = document.getElementById('musicButton');
+const musicIcon = document.getElementById('musicIcon');
 
 async function toggleMusic() {
 
-    const music = document.getElementById('birthdayMusic');
-    const button = document.getElementById('musicButton');
-
-    if (!musicPlaying) {
+    if (music.paused) {
 
         try {
 
             await music.play();
 
-            musicPlaying = true;
-            button.textContent = "♫ Pause Music";
+            musicButton.innerHTML =
+                '<span id="musicIcon" class="music-playing">♫</span> Pause Our Song ❤️';
 
         } catch(error) {
 
-            button.textContent = "Add birthday-song.mp3";
+            musicButton.textContent = "Music couldn't play";
+
+            console.log("Music error:", error);
 
         }
 
     } else {
 
         music.pause();
-        musicPlaying = false;
-        button.textContent = "♫ Play Music";
+
+        musicButton.innerHTML =
+            '<span id="musicIcon">♫</span> Play Our Song ❤️';
 
     }
 
