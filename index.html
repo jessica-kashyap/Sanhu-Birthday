@@ -1351,13 +1351,13 @@ body {
 
 /* PAGE 5 — OUR MEMORIES GALLERY */
 
-#page5 {
+#page6 {
     position: relative;
     overflow: hidden;
     isolation: isolate;
 }
 
-#page5::before {
+#page6::before {
     content: "♡";
     position: absolute;
     top: 5%;
@@ -1368,122 +1368,11 @@ body {
     pointer-events: none;
 }
 
-#page5 .gallery-content {
+#page6 .gallery-content {
     position: relative;
     z-index: 2;
     width: 100%;
     max-width: 850px;
-    margin: auto;
-}
-
-#page5 .eyebrow {
-    color: #d9baff;
-    letter-spacing: 4px;
-    font-size: 10px;
-    margin-bottom: 12px;
-}
-
-#page5 .main-title {
-    margin-bottom: 12px;
-    text-shadow: 0 0 22px #ffafd044;
-}
-
-#page5 .gallery-subtitle {
-    color: #cfc0d8;
-    font-size: 13px;
-    margin-bottom: 32px;
-}
-
-#page5 .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 17px;
-    width: 100%;
-    margin: auto;
-}
-
-#page5 .gallery-item {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 3 / 4;
-    border-radius: 17px;
-    border: 1px solid rgba(255,175,208,.25);
-    background: rgba(182,154,255,.08);
-    box-shadow: 0 12px 30px rgba(0,0,0,.25);
-    cursor: pointer;
-    transition: .35s ease;
-}
-
-#page5 .gallery-item:hover {
-    transform: translateY(-7px) scale(1.025);
-    border-color: #ffafd0;
-    box-shadow: 0 15px 35px rgba(255,175,208,.15);
-}
-
-#page5 .gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .5s ease;
-}
-
-#page5 .gallery-item:hover img {
-    transform: scale(1.08);
-}
-
-#page5 .gallery-caption {
-    color: #e9d9eb;
-    font-size: 12px;
-    margin-top: 9px;
-    text-align: center;
-}
-
-#page5 .gallery-note {
-    color: #d9baff;
-    font-family: 'Dancing Script', cursive;
-    font-size: 25px;
-    margin: 28px 0 15px;
-}
-
-#page5 .btn {
-    margin-top: 12px;
-}
-
-@media(max-width:650px) {
-    #page5 .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 13px;
-    }
-
-    #page5 .gallery-item {
-        border-radius: 13px;
-    }
-}
-/* PAGE 6 — SECRET SURPRISES */
-
-#page6 {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-#page6::before {
-    content: "✧";
-    position: absolute;
-    top: 7%;
-    right: 8%;
-    font-size: 130px;
-    color: #ffafd0;
-    opacity: .05;
-    pointer-events: none;
-}
-
-#page6 .secret-content {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 800px;
     margin: auto;
 }
 
@@ -1499,13 +1388,124 @@ body {
     text-shadow: 0 0 22px #ffafd044;
 }
 
-#page6 .secret-subtitle {
+#page6 .gallery-subtitle {
+    color: #cfc0d8;
+    font-size: 13px;
+    margin-bottom: 32px;
+}
+
+#page6 .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    width: 100%;
+    margin: auto;
+}
+
+#page6 .gallery-item {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border-radius: 17px;
+    border: 1px solid rgba(255,175,208,.25);
+    background: rgba(182,154,255,.08);
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    cursor: pointer;
+    transition: .35s ease;
+}
+
+#page6 .gallery-item:hover {
+    transform: translateY(-7px) scale(1.025);
+    border-color: #ffafd0;
+    box-shadow: 0 15px 35px rgba(255,175,208,.15);
+}
+
+#page6 .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+}
+
+#page6 .gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+#page6 .gallery-caption {
+    color: #e9d9eb;
+    font-size: 12px;
+    margin-top: 9px;
+    text-align: center;
+}
+
+#page6 .gallery-note {
+    color: #d9baff;
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+    margin: 28px 0 15px;
+}
+
+#page6 .btn {
+    margin-top: 12px;
+}
+
+@media(max-width:650px) {
+    #page6 .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    #page6 .gallery-item {
+        border-radius: 13px;
+    }
+}
+/* PAGE 6 — SECRET SURPRISES */
+
+#page7 {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#page7::before {
+    content: "✧";
+    position: absolute;
+    top: 7%;
+    right: 8%;
+    font-size: 130px;
+    color: #ffafd0;
+    opacity: .05;
+    pointer-events: none;
+}
+
+#page7 .secret-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+}
+
+#page7 .eyebrow {
+    color: #d9baff;
+    letter-spacing: 4px;
+    font-size: 10px;
+    margin-bottom: 12px;
+}
+
+#page7 .main-title {
+    margin-bottom: 12px;
+    text-shadow: 0 0 22px #ffafd044;
+}
+
+#page7 .secret-subtitle {
     color: #cfc0d8;
     font-size: 13px;
     margin-bottom: 35px;
 }
 
-#page6 .secret-grid {
+#page7 .secret-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
@@ -1513,7 +1513,7 @@ body {
     margin: auto;
 }
 
-#page6 .secret-card {
+#page7 .secret-card {
     position: relative;
     min-height: 190px;
     padding: 25px 20px;
@@ -1534,30 +1534,30 @@ body {
     transition: .35s ease;
 }
 
-#page6 .secret-card:hover {
+#page7 .secret-card:hover {
     transform: translateY(-6px);
     border-color: #ffafd0;
     box-shadow: 0 15px 35px rgba(255,175,208,.12);
 }
 
-#page6 .secret-icon {
+#page7 .secret-icon {
     font-size: 35px;
     margin-bottom: 15px;
 }
 
-#page6 .secret-card h3 {
+#page7 .secret-card h3 {
     color: #ffafd0;
     font-family: 'Playfair Display', serif;
     font-size: 17px;
     margin-bottom: 9px;
 }
 
-#page6 .secret-card .tap-text {
+#page7 .secret-card .tap-text {
     color: #cfc0d8;
     font-size: 11px;
 }
 
-#page6 .secret-message {
+#page7 .secret-message {
     display: none;
     color: #eee3f2;
     font-size: 13px;
@@ -1566,19 +1566,19 @@ body {
     animation: secretReveal .4s ease;
 }
 
-#page6 .secret-card.revealed .secret-icon {
+#page7 .secret-card.revealed .secret-icon {
     display: none;
 }
 
-#page6 .secret-card.revealed .tap-text {
+#page7 .secret-card.revealed .tap-text {
     display: none;
 }
 
-#page6 .secret-card.revealed .secret-message {
+#page7 .secret-card.revealed .secret-message {
     display: block;
 }
 
-#page6 .secret-card.revealed {
+#page7 .secret-card.revealed {
     background: linear-gradient(
         145deg,
         rgba(255,175,208,.17),
@@ -1598,38 +1598,38 @@ body {
     }
 }
 
-#page6 .btn {
+#page7 .btn {
     margin-top: 35px;
 }
 
 @media(max-width:600px) {
-    #page6 .secret-grid {
+    #page7 .secret-grid {
         gap: 12px;
     }
 
-    #page6 .secret-card {
+    #page7 .secret-card {
         min-height: 165px;
         padding: 18px 12px;
     }
 
-    #page6 .secret-card h3 {
+    #page7 .secret-card h3 {
         font-size: 15px;
     }
 
-    #page6 .secret-message {
+    #page7 .secret-message {
         font-size: 12px;
     }
 }
 
 /* PAGE 7 — HANDWRITTEN LETTER */
 
-#page7 {
+#page8 {
     position: relative;
     overflow: hidden;
     isolation: isolate;
 }
 
-#page7::before {
+#page8::before {
     content: "♡";
     position: absolute;
     top: 5%;
@@ -1640,7 +1640,7 @@ body {
     pointer-events: none;
 }
 
-#page7 .letter-content {
+#page8 .letter-content {
     position: relative;
     z-index: 2;
     width: 100%;
@@ -1648,19 +1648,19 @@ body {
     margin: auto;
 }
 
-#page7 .eyebrow {
+#page8 .eyebrow {
     color: #d9baff;
     letter-spacing: 4px;
     font-size: 10px;
     margin-bottom: 12px;
 }
 
-#page7 .main-title {
+#page8 .main-title {
     margin-bottom: 28px;
     text-shadow: 0 0 22px #ffafd044;
 }
 
-#page7 .letter-paper {
+#page8 .letter-paper {
     position: relative;
     padding: 45px 48px;
     border-radius: 8px 22px 8px 22px;
@@ -1677,7 +1677,7 @@ body {
     transform: rotate(-.5deg);
 }
 
-#page7 .letter-paper::before {
+#page8 .letter-paper::before {
     content: "✦";
     position: absolute;
     top: 15px;
@@ -1686,14 +1686,14 @@ body {
     font-size: 25px;
 }
 
-#page7 .letter-date {
+#page8 .letter-date {
     color: #94718e;
     font-size: 11px;
     letter-spacing: 2px;
     margin-bottom: 28px;
 }
 
-#page7 .letter-paper p {
+#page8 .letter-paper p {
     font-family: 'Dancing Script', cursive;
     font-size: 20px;
     line-height: 1.9;
@@ -1701,85 +1701,85 @@ body {
     color: #49364d;
 }
 
-#page7 .letter-paper .letter-greeting {
+#page8 .letter-paper .letter-greeting {
     font-size: 27px;
     color: #a85d8b;
 }
 
-#page7 .letter-paper .letter-sign {
+#page8 .letter-paper .letter-sign {
     text-align: right;
     font-size: 25px;
     color: #a85d8b;
     margin-top: 30px;
 }
 
-#page7 .letter-heart {
+#page8 .letter-heart {
     text-align: center;
     color: #c77da7;
     font-size: 23px;
     margin-top: 20px;
 }
 
-#page7 .btn {
+#page8 .btn {
     margin-top: 30px;
 }
 
 @media(max-width:600px) {
-    #page7 .letter-paper {
+    #page8 .letter-paper {
         padding: 30px 23px;
     }
 
-    #page7 .letter-paper p {
+    #page8 .letter-paper p {
         font-size: 18px;
         line-height: 1.8;
     }
 
-    #page7 .letter-paper .letter-greeting {
+    #page8 .letter-paper .letter-greeting {
         font-size: 24px;
     }
 }
 
 /* Readable letter body font */
 
-#page7 .letter-paper p {
+#page8 .letter-paper p {
     font-family: 'DM Sans', sans-serif;
     font-size: 14px;
     line-height: 2;
     color: #49364d;
 }
 
-#page7 .letter-paper .letter-greeting {
+#page8 .letter-paper .letter-greeting {
     font-family: 'Dancing Script', cursive;
     font-size: 27px;
     color: #a85d8b;
 }
 
-#page7 .letter-paper .letter-sign {
+#page8 .letter-paper .letter-sign {
     font-family: 'Dancing Script', cursive;
     font-size: 25px;
     color: #a85d8b;
 }
 
 @media(max-width:600px) {
-    #page7 .letter-paper p {
+    #page8 .letter-paper p {
         font-size: 13px;
         line-height: 1.9;
     }
 
-    #page7 .letter-paper .letter-greeting {
+    #page8 .letter-paper .letter-greeting {
         font-size: 24px;
     }
 }
 
 /* PAGE 8 — BIRTHDAY CELEBRATION */
 
-#page8 {
+#page9 {
     position: relative;
     overflow: hidden;
     isolation: isolate;
 }
 
-#page8::before {
+#page9::before {
     content: "✦";
     position: absolute;
     top: 8%;
@@ -1790,7 +1790,7 @@ body {
     pointer-events: none;
 }
 
-#page8 .celebration-content {
+#page9 .celebration-content {
     position: relative;
     z-index: 2;
     width: 100%;
@@ -1798,25 +1798,25 @@ body {
     margin: auto;
 }
 
-#page8 .eyebrow {
+#page9 .eyebrow {
     color: #d9baff;
     letter-spacing: 4px;
     font-size: 10px;
     margin-bottom: 12px;
 }
 
-#page8 .main-title {
+#page9 .main-title {
     margin-bottom: 12px;
     text-shadow: 0 0 25px #ffafd066;
 }
 
-#page8 .celebration-subtitle {
+#page9 .celebration-subtitle {
     color: #d8c9df;
     font-size: 14px;
     margin-bottom: 35px;
 }
 
-#page8 .cake-area {
+#page9 .cake-area {
     position: relative;
     min-height: 310px;
     display: flex;
@@ -1826,14 +1826,14 @@ body {
     margin: 15px auto;
 }
 
-#page8 .cake {
+#page9 .cake {
     position: relative;
     width: 210px;
     height: 155px;
     margin-top: 45px;
 }
 
-#page8 .cake-layer {
+#page9 .cake-layer {
     position: absolute;
     left: 0;
     width: 210px;
@@ -1843,7 +1843,7 @@ body {
     box-shadow: 0 8px 22px rgba(255,175,208,.18);
 }
 
-#page8 .cake-layer.top {
+#page9 .cake-layer.top {
     top: 0;
     z-index: 2;
     height: 42px;
@@ -1851,17 +1851,17 @@ body {
     background: linear-gradient(135deg,#ffe0ed,#ffafd0);
 }
 
-#page8 .cake-layer.middle {
+#page9 .cake-layer.middle {
     top: 28px;
     background: linear-gradient(135deg,#d5b4ff,#a47bd5);
 }
 
-#page8 .cake-layer.bottom {
+#page9 .cake-layer.bottom {
     top: 83px;
     background: linear-gradient(135deg,#ffafd0,#c76d9c);
 }
 
-#page8 .cake-decoration {
+#page9 .cake-decoration {
     position: absolute;
     top: 50px;
     left: 0;
@@ -1873,7 +1873,7 @@ body {
     font-size: 18px;
 }
 
-#page8 .candle {
+#page9 .candle {
     position: absolute;
     z-index: 5;
     top: -45px;
@@ -1889,7 +1889,7 @@ body {
     );
 }
 
-#page8 .flame {
+#page9 .flame {
     position: absolute;
     width: 15px;
     height: 23px;
@@ -1912,7 +1912,7 @@ body {
     to { transform: translateX(-50%) scale(1.1) rotate(4deg); }
 }
 
-#page8 .cake-plate {
+#page9 .cake-plate {
     width: 270px;
     height: 16px;
     border-radius: 50%;
@@ -1921,54 +1921,54 @@ body {
     margin-top: 5px;
 }
 
-#page8 .blow-btn {
+#page9 .blow-btn {
     margin-top: 25px;
 }
 
-#page8 .wish-text {
+#page9 .wish-text {
     color: #ffafd0;
     font-family: 'Dancing Script', cursive;
     font-size: 28px;
     margin-top: 22px;
 }
 
-#page8 .celebration-note {
+#page9 .celebration-note {
     color: #d8c9df;
     font-size: 12px;
     margin-top: 12px;
 }
 
-#page8 .cake.blown .flame {
+#page9 .cake.blown .flame {
     display: none;
 }
 
-#page8 .cake.blown {
+#page9 .cake.blown {
     filter: drop-shadow(0 0 20px rgba(255,175,208,.25));
 }
 
 @media(max-width:600px) {
-    #page8 .cake-area {
+    #page9 .cake-area {
         min-height: 280px;
     }
 
-    #page8 .cake {
+    #page9 .cake {
         transform: scale(.88);
     }
 
-    #page8 .wish-text {
+    #page9 .wish-text {
         font-size: 24px;
     }
 }
 
 /* PAGE 9 — ONE LAST QUESTION */
 
-#page9 {
+#page10 {
     position: relative;
     overflow: hidden;
     isolation: isolate;
 }
 
-#page9::before {
+#page10::before {
     content: "♡";
     position: absolute;
     top: 8%;
@@ -1979,7 +1979,7 @@ body {
     pointer-events: none;
 }
 
-#page9 .final-content {
+#page10 .final-content {
     position: relative;
     z-index: 2;
     width: 100%;
@@ -1987,21 +1987,21 @@ body {
     margin: auto;
 }
 
-#page9 .eyebrow {
+#page10 .eyebrow {
     color: #d9baff;
     letter-spacing: 4px;
     font-size: 10px;
     margin-bottom: 15px;
 }
 
-#page9 .main-title {
+#page10 .main-title {
     font-size: clamp(30px, 5vw, 48px);
     line-height: 1.4;
     margin-bottom: 20px;
     text-shadow: 0 0 25px #ffafd055;
 }
 
-#page9 .final-message {
+#page10 .final-message {
     color: #e5d7eb;
     font-size: 14px;
     line-height: 2;
@@ -2009,7 +2009,7 @@ body {
     margin: 0 auto 30px;
 }
 
-#page9 .final-heart {
+#page10 .final-heart {
     font-size: 65px;
     margin: 15px 0 25px;
     animation: heartBeat 1.5s infinite;
@@ -2022,7 +2022,7 @@ body {
     65% { transform: scale(1.1); }
 }
 
-#page9 .final-buttons {
+#page10 .final-buttons {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -2032,19 +2032,19 @@ body {
     min-height: 65px;
 }
 
-#page9 .yes-btn {
+#page10 .yes-btn {
     background: linear-gradient(135deg,#ffafd0,#d77da9);
     color: #251426;
     box-shadow: 0 8px 25px rgba(255,175,208,.25);
 }
 
-#page9 .no-btn {
+#page10 .no-btn {
     background: rgba(182,154,255,.14);
     color: #f8eff8;
     border: 1px solid rgba(182,154,255,.4);
 }
 
-#page9 .final-result {
+#page10 .final-result {
     display: none;
     margin-top: 30px;
     padding: 25px;
@@ -2054,25 +2054,25 @@ body {
     animation: secretReveal .5s ease;
 }
 
-#page9 .final-result h2 {
+#page10 .final-result h2 {
     color: #ffafd0;
     font-family: 'Dancing Script', cursive;
     font-size: 30px;
     margin-bottom: 12px;
 }
 
-#page9 .final-result p {
+#page10 .final-result p {
     color: #eee3f2;
     font-size: 13px;
     line-height: 1.8;
 }
 
 @media(max-width:600px) {
-    #page9 .final-message {
+    #page10 .final-message {
         font-size: 13px;
     }
 
-    #page9 .final-heart {
+    #page10 .final-heart {
         font-size: 55px;
     }
 }
@@ -2080,6 +2080,224 @@ body {
 .gallery-grid + .gallery-subtitle {
     margin-top: 35px;
 }
+
+
+
+/* PAGE 5 — OUR LITTLE CALLS */
+
+#page5 .call-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
+#page5 .call-subtitle {
+    color: #cfc0d8;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 12px auto 30px;
+}
+
+#page5 .call-memory {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    padding: 22px;
+    border: 1px solid rgba(255,175,208,.25);
+    border-radius: 25px;
+    background: linear-gradient(135deg, rgba(255,175,208,.09), rgba(182,154,255,.08));
+    box-shadow: 0 18px 45px rgba(0,0,0,.22);
+}
+
+#page5 .call-image-wrap {
+    overflow: hidden;
+    border-radius: 17px;
+    border: 1px solid rgba(255,175,208,.25);
+    background: rgba(0,0,0,.2);
+}
+
+#page5 .call-image-wrap img {
+    display: block;
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+    cursor: zoom-in;
+}
+
+#page5 .call-memory-text {
+    text-align: left;
+    color: #eee3f2;
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+#page5 .call-memory-text p {
+    margin: 0 0 16px;
+}
+
+#page5 .call-memory-text p:first-child {
+    color: #ffafd0;
+    font-family: "Dancing Script", cursive;
+    font-size: 25px;
+    line-height: 1.5;
+}
+
+#page5 .call-duration {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255,175,208,.25);
+    border-radius: 999px;
+    color: #ffafd0;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+#page5 .call-duration span {
+    color: #d9baff;
+    font-size: 10px;
+}
+
+@media(max-width:650px) {
+    #page5 .call-memory {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 15px;
+    }
+
+    #page5 .call-image-wrap img {
+        max-height: 360px;
+    }
+
+    #page5 .call-memory-text {
+        text-align: center;
+        font-size: 13px;
+    }
+
+    #page5 .call-memory-text p:first-child {
+        font-size: 23px;
+    }
+}
+
+
+/* PAGE 11 — ONE THING I WANT YOU TO KNOW */
+
+
+#page11 {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#page11 .unsaid-content {
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+#page11 .unsaid-title {
+    font-family: 'Dancing Script', cursive;
+    color: #ffafd0;
+    font-size: clamp(32px, 6vw, 48px);
+    margin-bottom: 30px;
+}
+
+#page11 .unsaid-heart {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+#page11 .unsaid-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+#page11 .unsaid-photo {
+    flex: 0 0 260px;
+}
+
+#page11 .unsaid-photo img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    border-radius: 18px;
+    border: 3px solid rgba(255,175,208,.6);
+    box-shadow: 0 8px 30px rgba(255,175,208,.18);
+}
+
+#page11 .unsaid-card {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid rgba(255,175,208,.3);
+    border-radius: 22px;
+    background: rgba(255,175,208,.08);
+    box-shadow: 0 10px 35px rgba(0,0,0,.15);
+}
+
+#page11 .unsaid-card p {
+    color: #eee3f2;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+#page11 .unsaid-sign {
+    color: #ffafd0;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+@media(max-width: 650px) {
+    #page11 .unsaid-layout {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #page11 .unsaid-photo {
+        flex: none;
+        width: 220px;
+    }
+
+    #page11 .unsaid-photo img {
+        height: 260px;
+    }
+
+    #page11 .unsaid-card {
+        padding: 20px;
+    }
+
+    #page11 .unsaid-card p {
+        font-size: 13px;
+    }
+}
+
+
+#page11 .unsaid-photo {
+    margin: 20px auto 28px;
+    max-width: 260px;
+}
+
+#page11 .unsaid-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+    border: 3px solid rgba(255,175,208,.6);
+    box-shadow: 0 8px 30px rgba(255,175,208,.18);
+}
+
 
 </style>
 </head>
@@ -2362,7 +2580,7 @@ body {
         </p>
 
         <button class="btn" onclick="showPage(5)">
-            More Memories →
+            Next Chapter →
         </button>
 
     </div>
@@ -2370,9 +2588,66 @@ body {
 </section>
 
 
-<!-- PAGE 5 -->
+<!-- PAGE 5 — OUR LITTLE CALLS -->
 
 <section class="page" id="page5">
+
+    <div class="call-content">
+
+        <p class="eyebrow">A MEMORY WORTH KEEPING ✦</p>
+
+        <h1 class="main-title">Our Little Calls 📞</h1>
+
+        <p class="call-subtitle">
+            Kuch calls hoti hain jinke saath time ka pata hi nahi chalta... 🥹
+        </p>
+
+        <div class="call-memory">
+
+            <div class="call-image-wrap">
+                <img
+                    src="call-screenshot.jpeg"
+                    alt="Our special call screenshot"
+                    onclick="openPhoto('call-screenshot.jpeg')"
+                >
+            </div>
+
+            <div class="call-memory-text">
+
+                <p>
+                    Pata hi nahi chala kab 1 ghanta 58 minute nikal gaye... 🥹
+                </p>
+
+                <p>
+                    Kabhi-kabhi kisi se baat karte hue time ka ehsaas hi nahi hota.
+                    Bas baatein chalti rehti hain aur pata hi nahi chalta kab itna
+                    time beet gaya.
+                </p>
+
+                <p>
+                    Ye call bhi unhi chhoti si memories mein se ek hai,
+                    jo hamesha special rahegi. ❤️
+                </p>
+
+                <div class="call-duration">
+                    1:58:26 <span>• A LITTLE MEMORY ♡</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="btn" onclick="showPage(6)">
+            More Memories →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- PAGE 5 -->
+
+<section class="page" id="page6">
 
     <div class="gallery-content">
 
@@ -2452,7 +2727,7 @@ body {
             "Self obsessed Sir Ji!" 😂❤️
         </p>
 
-        <button class="btn" onclick="showPage(6)">
+        <button class="btn" onclick="showPage(7)">
             A Little Surprise →
         </button>
 
@@ -2462,7 +2737,7 @@ body {
 
 <!-- PAGE 6 -->
 
-<section class="page" id="page6">
+<section class="page" id="page7">
 
     <p class="eyebrow">Tap each card to reveal</p>
 
@@ -2517,7 +2792,7 @@ body {
 
     </div>
 
-    <button class="btn" onclick="showPage(7)">
+    <button class="btn" onclick="showPage(8)">
         A letter for you 💌
     </button>
 
@@ -2525,7 +2800,7 @@ body {
 
 <!-- PAGE 7 -->
 
-<section class="page" id="page7">
+<section class="page" id="page8">
 
     <div class="letter-content">
 
@@ -2579,7 +2854,7 @@ body {
 
         </div>
 
-        <button class="btn" onclick="showPage(8)">
+        <button class="btn" onclick="showPage(9)">
             Let's Celebrate! 🎂
         </button>
 
@@ -2589,7 +2864,7 @@ body {
 
 <!-- PAGE 8 -->
 
-<section class="page" id="page8">
+<section class="page" id="page9">
 
     <div class="celebration-content">
 
@@ -2638,7 +2913,7 @@ body {
         </button>
 
         <button class="btn" id="finalPageBtn"
-                onclick="showPage(9)" style="display:none;">
+                onclick="showPage(10)" style="display:none;">
             One Last Surprise ❤️
         </button>
 
@@ -2651,7 +2926,7 @@ body {
 
 <!-- PAGE 9 — ONE LAST QUESTION -->
 
-<section class="page" id="page9">
+<section class="page" id="page10">
 
     <div class="final-content">
 
@@ -2700,8 +2975,68 @@ body {
 
         </div>
 
+
+<button class="btn" onclick="showPage(11)">
+    There's One More Thing... ❤️
+</button>
+
+
     </div>
 
+</section>
+
+
+
+<!-- PAGE 11 — ONE THING I WANT YOU TO KNOW -->
+<section class="page" id="page11">
+    <div class="unsaid-content">
+
+        <p class="eyebrow">A LITTLE SOMETHING FROM ME...</p>
+
+        <div class="unsaid-heart">♡</div>
+
+        <h1 class="unsaid-title">
+            One Thing I Want You to Know
+        </h1>
+
+        <div class="unsaid-layout">
+
+            <!-- PHOTO -->
+            <div class="unsaid-photo">
+                <img src="sanhu-special.jpeg" alt="A special memory">
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="unsaid-card">
+
+                <p>Kabhi kabhi sochti hoon ki tumhe pata bhi hai ya nahi
+                ki tumhari presence kitni alag hai meri life mein.</p>
+
+                <p>Main har baar words mein explain nahi kar paati,
+                aur na hi har feeling ko express karna aata hai.
+                But there's something I genuinely want you to know...</p>
+
+                <p>Tumse judi har cheez ko special banane ki koshish
+                nahi karti main, bas pata nahi kaise kuch ordinary
+                moments bhi tumhari wajah se yaad reh jaate hain.</p>
+
+                <p>Mujhe nahi pata future mein kya hoga, things kitni
+                change hongi ya humari lives kis direction mein
+                jayengi. But aaj ke liye bas itna kehna hai ki
+                I'm genuinely glad ki meri life mein tum ho.</p>
+
+                <p>Aur haan, ek baat aur...</p>
+
+                <p><strong>You don't have to be perfect or do something
+                extraordinary to be important. Just being yourself is enough. ❤️</strong></p>
+
+                <div class="unsaid-sign">
+                    Just wanted you to know... ♡
+                </div>
+
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- PHOTO PREVIEW -->
@@ -2739,7 +3074,7 @@ function showPage(number) {
         behavior:'smooth'
     });
 
-    if (number === 8) {
+    if (number === 9) {
         launchConfetti();
     }
 
@@ -2972,6 +3307,16 @@ document.querySelectorAll('.gym-card img').forEach(img => {
     });
 
 });
+
+function openPhoto(source) {
+
+    const preview = document.getElementById('photoPreview');
+    const previewImage = document.getElementById('previewImage');
+
+    previewImage.src = source;
+    preview.style.display = 'flex';
+
+}
 
 function closePhotoPreview() {
 
