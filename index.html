@@ -641,18 +641,29 @@ body {
 
 /* CONFETTI */
 
+#celebrationLayer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 99999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
 .confetti {
-    position:fixed;
-    top:-15px;
-    z-index:200;
-    pointer-events:none;
-    animation:fall 4s linear forwards;
+    position: absolute;
+    top: -35px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: fall 4s linear forwards;
 }
 
 @keyframes fall {
     to {
-        transform:translateY(110vh) rotate(720deg);
-        opacity:0;
+        transform: translate3d(0, 110vh, 0) rotate(720deg);
+        opacity: 0;
     }
 }
 
@@ -3323,33 +3334,46 @@ setInterval(createHeart,1500);
 
 function launchConfetti() {
 
-    const symbols = ['💗','✨','🎉','💕','🌸'];
+    let layer = document.getElementById("celebrationLayer");
+
+    if (!layer) {
+        layer = document.createElement("div");
+        layer.id = "celebrationLayer";
+        document.body.appendChild(layer);
+    }
+
+    const symbols = ['💗', '✨', '🎉', '💕', '🌸'];
+
+    const width = document.documentElement.clientWidth;
 
     for (let i = 0; i < 55; i++) {
 
-        const piece = document.createElement('div');
+        const piece = document.createElement("div");
 
-        piece.className = 'confetti';
+        piece.className = "confetti";
 
         piece.textContent =
             symbols[Math.floor(Math.random() * symbols.length)];
 
-        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.left = Math.random() * width + "px";
 
         piece.style.animationDelay =
-            Math.random() * 1.5 + 's';
+            Math.random() * 0.6 + "s";
 
         piece.style.fontSize =
-            (12 + Math.random() * 15) + 'px';
+            (12 + Math.random() * 15) + "px";
 
-        document.body.appendChild(piece);
+        layer.appendChild(piece);
 
-        setTimeout(() => piece.remove(),5500);
+        setTimeout(() => {
+            piece.remove();
 
+            if (layer.childElementCount === 0) {
+                layer.remove();
+            }
+        }, 5000);
     }
-
 }
-
 // BIRTHDAY CANDLE
 
 function blowCandle() {
