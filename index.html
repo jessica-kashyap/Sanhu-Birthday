@@ -2409,6 +2409,347 @@ body {
     }
     .page { contain: layout style; }
 }
+
+/* ===== MAGICAL GLITTER CURSOR ===== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  body, body * {
+    cursor: none !important;
+  }
+
+  .magic-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff8cba;
+    box-shadow:
+      0 0 8px #ff8cba,
+      0 0 18px #ffb6d5;
+    pointer-events: none;
+    z-index: 999999;
+    transform: translate(-50%, -50%);
+  }
+
+  .magic-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999998;
+    color: #ff9bc5;
+    font-size: 12px;
+    animation: sparkleFloat 0.9s ease-out forwards;
+  }
+
+  .magic-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999999;
+    font-size: 19px;
+    animation: heartBurst 0.9s ease-out forwards;
+  }
+
+  @keyframes sparkleFloat {
+    0% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform:
+        translate(
+          calc(-50% + var(--dx)),
+          calc(-50% + var(--dy))
+        )
+        scale(0) rotate(120deg);
+    }
+  }
+
+  @keyframes heartBurst {
+    0% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(0.4);
+    }
+    100% {
+      opacity: 0;
+      transform:
+        translate(
+          calc(-50% + var(--dx)),
+          calc(-50% + var(--dy))
+        )
+        scale(1.4) rotate(25deg);
+    }
+  }
+}
+
+/* ===== TORTOISE LETTER DELIVERY ===== */
+
+.turtle-delivery-scene {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 25px auto;
+}
+
+.delivery-turtle {
+    font-size: 105px;
+    position: relative;
+    animation: turtleArrival 3s ease-in-out forwards;
+}
+
+.delivery-envelope {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    font-size: 42px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 12px #ffafd0);
+    animation: envelopeBounce 1.2s infinite;
+    z-index: 2;
+}
+
+@keyframes turtleArrival {
+    0% { transform: translateX(-160px); opacity: 0; }
+    65% { transform: translateX(12px); opacity: 1; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes envelopeBounce {
+    50% { transform: translateY(-9px) rotate(8deg); }
+}
+
+.delivery-envelope.opening {
+    animation: envelopeOpen .7s forwards;
+}
+
+@keyframes envelopeOpen {
+    to {
+        transform: scale(1.8) rotate(15deg);
+        opacity: 0;
+    }
+}
+
+.delivery-hint {
+    color: var(--pink);
+    font: 22px "Dancing Script", cursive;
+    margin: 15px;
+}
+
+.turtle-image {
+    width: 190px;
+    height: auto;
+    object-fit: contain;
+    animation: turtleWalk 2s ease-in-out infinite;
+}
+
+@keyframes turtleWalk {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+/* ===== IMPROVED TORTOISE DELIVERY PAGE ===== */
+
+
+/* FIX: TORTOISE ONLY ON ITS OWN PAGE */
+
+#pageTortoise {
+    display: none !important;
+}
+
+#pageTortoise.active {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+
+#pageTortoise .eyebrow {
+    margin-bottom: 5px;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+#pageTortoise .main-title {
+    font-size: clamp(32px, 5vw, 65px);
+    line-height: 1.2;
+    margin: 8px 0 12px;
+}
+
+#pageTortoise .subtitle {
+    max-width: 550px;
+    line-height: 1.7;
+    margin: 5px auto;
+}
+
+.turtle-delivery-scene {
+    width: 100%;
+    max-width: 520px;
+    margin: 18px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.delivery-turtle {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: turtleArrival 2.5s ease-in-out;
+}
+
+.turtle-image {
+    display: block;
+    width: min(420px, 85vw);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 22px rgba(255, 130, 190, .22));
+    animation: turtleFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes turtleArrival {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes turtleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.delivery-hint {
+    font-size: 23px;
+    margin: 8px auto;
+}
+
+.delivery-envelope {
+    cursor: pointer;
+    transition: transform .3s ease;
+}
+
+.delivery-envelope:hover {
+    transform: scale(1.15);
+}
+
+@media (max-width: 600px) {
+    #pageTortoise {
+        padding: 25px 15px;
+    }
+
+    #pageTortoise .main-title {
+        font-size: 34px;
+    }
+
+    .turtle-image {
+        width: min(340px, 90vw);
+    }
+
+    .delivery-hint {
+        font-size: 19px;
+    }
+}
+
+/* ===== FINAL TORTOISE LAYOUT FIX ===== */
+
+#pageTortoise {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 35px 18px !important;
+    gap: 10px !important;
+    overflow-x: hidden;
+}
+
+#pageTortoise .main-title {
+    width: 100%;
+    max-width: 1000px;
+    font-size: clamp(30px, 4.5vw, 58px) !important;
+    line-height: 1.25;
+    margin: 10px auto !important;
+    padding: 0 8px;
+    box-sizing: border-box;
+}
+
+#pageTortoise .subtitle {
+    position: relative;
+    z-index: 2;
+    margin: 8px auto !important;
+    max-width: 600px;
+}
+
+#pageTortoise .turtle-delivery-scene {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    height: auto !important;
+    margin: 15px auto 8px !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+#pageTortoise .delivery-turtle {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+#pageTortoise .turtle-image {
+    display: block;
+    position: relative;
+    width: min(320px, 82vw) !important;
+    max-height: 230px;
+    height: auto;
+    object-fit: contain;
+    margin: auto;
+    cursor: pointer;
+    filter: drop-shadow(0 8px 15px rgba(255, 130, 190, .2));
+}
+
+#pageTortoise .delivery-hint {
+    display: block;
+    position: relative;
+    z-index: 3;
+    margin: 12px auto !important;
+    font-size: 22px;
+    text-align: center;
+}
+
+@media(max-width: 600px) {
+    #pageTortoise .main-title {
+        font-size: 32px !important;
+    }
+
+    #pageTortoise .turtle-image {
+        width: min(290px, 85vw) !important;
+        max-height: 200px;
+    }
+
+    #pageTortoise .delivery-hint {
+        font-size: 19px;
+    }
+}
+
+
 </style>
 </head>
 
@@ -2772,57 +3113,57 @@ body {
         <div class="gallery-grid">
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym1.jpeg')">
-                    <img loading="lazy" decoding="async" src="gym1.jpeg" alt="Sanhu gym photo 1">
+                <div class="gallery-item" onclick="openPhoto('images/gym1.jpeg')">
+                    <img loading="lazy" decoding="async" src="images/gym1.jpeg" alt="Sanhu gym photo 1">
                 </div>
                 <p class="gallery-caption">Mirror ka favourite person 😂</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym2.jpeg')">
-                    <img loading="lazy" decoding="async" src="gym2.jpeg" alt="Sanhu gym photo 2">
+                <div class="gallery-item" onclick="openPhoto('images/gym2.jpeg')">
+                    <img loading="lazy" decoding="async" src="images/gym2.jpeg" alt="Sanhu gym photo 2">
                 </div>
                 <p class="gallery-caption">Looking at himself again? 😭</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym3.jpeg')">
-                    <img loading="lazy" decoding="async" src="gym3.jpeg" alt="Sanhu gym photo 3">
+                <div class="gallery-item" onclick="openPhoto('images/gym3.jpeg')">
+                    <img loading="lazy" decoding="async" src="images/gym3.jpeg" alt="Sanhu gym photo 3">
                 </div>
                 <p class="gallery-caption">Hn shi lgg rhi chain 🙂‍↔️</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym4.jpeg')">
-                    <img loading="lazy" decoding="async" src="gym4.jpeg" alt="Sanhu gym photo 4">
+                <div class="gallery-item" onclick="openPhoto('images/gym4.jpeg')">
+                    <img loading="lazy" decoding="async" src="images/gym4.jpeg" alt="Sanhu gym photo 4">
                 </div>
                 <p class="gallery-caption">Muuaaahhhh😘💋</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym5.jpeg')">
-                    <img loading="lazy" decoding="async" src="gym5.jpeg" alt="Sanhu gym photo 5">
+                <div class="gallery-item" onclick="openPhoto('images/gym5.jpeg')">
+                    <img loading="lazy" decoding="async" src="images/gym5.jpeg" alt="Sanhu gym photo 5">
                 </div>
                 <p class="gallery-caption">Gym bhi, photoshoot bhi 😂</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym6.jpeg')">
-                    <img loading="lazy" decoding="async" src="gym6.jpeg" alt="Sanhu gym photo 6">
+                <div class="gallery-item" onclick="openPhoto('images/gym6.jpeg')">
+                    <img loading="lazy" decoding="async" src="images/gym6.jpeg" alt="Sanhu gym photo 6">
                 </div>
                 <p class="gallery-caption">Pookie tinchu ✨</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym7.jpeg')">
-                    <img loading="lazy" decoding="async" src="gym7.jpeg" alt="Sanhu gym photo 7">
+                <div class="gallery-item" onclick="openPhoto('images/gym7.jpeg')">
+                    <img loading="lazy" decoding="async" src="images/gym7.jpeg" alt="Sanhu gym photo 7">
                 </div>
                 <p class="gallery-caption">Handsome sir 😂❤️</p>
             </div>
 
             <div>
-                <div class="gallery-item" onclick="openPhoto('gym8.jpeg')">
-                    <img loading="lazy" decoding="async" src="gym8.jpeg" alt="Sanhu gym photo 8">
+                <div class="gallery-item" onclick="openPhoto('images/gym8.jpeg')">
+                    <img loading="lazy" decoding="async" src="images/gym8.jpeg" alt="Sanhu gym photo 8">
                 </div>
                 <p class="gallery-caption">Pose dena zaroori hai 😌</p>
             </div>
@@ -2902,11 +3243,52 @@ body {
 
     </div>
 
-    <button class="btn" onclick="showPage(8)">
-        A letter for you 💌
-    </button>
+   <button class="btn" onclick="showPage('Tortoise')">
+    A letter for you 💌
+</button>
 
 </section>
+
+
+<!-- TORTOISE LETTER DELIVERY PAGE -->
+
+<section class="page" id="pageTortoise">
+
+    <p class="eyebrow">A SPECIAL DELIVERY ✨</p>
+
+    <h1 class="main-title">
+        Someone Has a Letter For You 💌
+    </h1>
+
+    <p class="subtitle">
+        A tiny friend travelled all the way
+        to bring you something special...
+    </p>
+
+    
+
+<div class="turtle-delivery-scene">
+    <div class="delivery-turtle">
+        <img
+            src="images/cute-turtle.png"
+            class="turtle-image"
+            alt="Cute tortoise carrying a love letter"
+            onclick="openDeliveredLetter()"
+        >
+    </div>
+</div>
+
+<p class="delivery-hint" id="deliveryHint">
+    Tap the little letter, Sanhu ♡
+</p>
+
+
+    <p class="subtitle">
+        A little message, delivered with love. ❤️
+    </p>
+
+</section>
+
 
 <!-- PAGE 7 -->
 
@@ -3113,7 +3495,7 @@ body {
 
             <!-- PHOTO -->
             <div class="unsaid-photo">
-                <img loading="lazy" decoding="async" src="sanhu-special.jpeg" alt="A special memory">
+                <img loading="lazy" decoding="async" src="images/sanhu-special.jpeg" alt="A special memory">
             </div>
 
             <!-- MESSAGE -->
@@ -3242,7 +3624,34 @@ function openEnvelope() {
 
 }
 
-// MUSIC
+
+// TORTOISE DELIVERS THE LOVE LETTER
+
+
+function openDeliveredLetter() {
+
+    const turtle = document.querySelector(
+        "#pageTortoise .turtle-image"
+    );
+
+    const hint = document.getElementById("deliveryHint");
+
+    if (!turtle || turtle.dataset.opening === "true") return;
+
+    turtle.dataset.opening = "true";
+
+    turtle.style.transition = "transform 0.5s ease, opacity 0.5s ease";
+    turtle.style.transform = "scale(1.08)";
+    
+    hint.textContent = "Your special letter is opening... 💗";
+
+    setTimeout(() => {
+        showPage(8);
+        turtle.dataset.opening = "false";
+        turtle.style.transform = "";
+    }, 700);
+}
+
 
 // MUSIC
 
@@ -3736,6 +4145,73 @@ function startFireworks() {
         });
     });
 }
+
+(() => {
+  if (!window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+  ).matches) return;
+
+  const cursor = document.createElement("div");
+  cursor.className = "magic-cursor";
+  document.body.appendChild(cursor);
+
+  const glitter = ["✦", "✧", "⋆", "✨", "·", "✩"];
+  let lastX = 0;
+  let lastY = 0;
+  let distance = 0;
+
+  function particle(x, y, isHeart = false) {
+    const el = document.createElement("span");
+
+    el.className = isHeart
+      ? "magic-heart"
+      : "magic-sparkle";
+
+    el.textContent = isHeart
+      ? (Math.random() > 0.5 ? "💗" : "♡")
+      : glitter[Math.floor(Math.random() * glitter.length)];
+
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+
+    el.style.setProperty("--dx",
+      (Math.random() * 70 - 35) + "px");
+
+    el.style.setProperty("--dy",
+      (Math.random() * 70 - 35) + "px");
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 1000);
+  }
+
+  document.addEventListener("mousemove", (e) => {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+
+    distance += Math.hypot(dx, dy);
+
+    // Scatter glitter continuously along mouse path
+    while (distance >= 5) {
+      particle(e.clientX, e.clientY);
+      distance -= 5;
+    }
+
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
+
+  // Hearts burst only when clicked
+  document.addEventListener("click", (e) => {
+    for (let i = 0; i < 8; i++) {
+      particle(e.clientX, e.clientY, true);
+    }
+  });
+
+})();
 
 
 </script>
